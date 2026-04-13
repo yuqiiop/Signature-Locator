@@ -106,15 +106,8 @@ def run_sig_locator():
     if hit_count > preview_n:
         ida_kernwin.msg(f"[sigloc] ... 其余 {hit_count - preview_n} 项未显示\n")
     ida_kernwin.info(f"共命中 {hit_count} 处。\nXX对应字节: {var_text}\n详情已输出到 Output window。")
-    default_jump = matches[0]
-    chosen = ida_kernwin.ask_addr(default_jump,
-                                  f"命中 {hit_count} 处，输入要跳转的地址（默认 {default_jump:08X}）")
-    if chosen != idaapi.BADADDR:
-        if chosen in matches:
-            ida_kernwin.jumpto(chosen)
-        else:
-            ida_kernwin.warning("输入地址不在命中列表中。")
     return 1
+
 class SigLocActionHandler(ida_kernwin.action_handler_t):
     def activate(self, ctx):
         run_sig_locator()
